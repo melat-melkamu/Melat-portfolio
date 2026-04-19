@@ -1,0 +1,164 @@
+/* Remove default spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  overflow: hidden; /* Prevent scrolling */
+}
+
+/* Wrapper */
+.about-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: linear-gradient(135deg, #4b0082, #000000);
+  overflow: hidden;
+  padding-bottom: 100px; /* Space for footer */
+}
+
+/* Full-page Random Animated Stars */
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0; /* Behind content */
+  pointer-events: none;
+}
+
+.stars span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  z-index: 0;
+  animation: floatStars linear infinite;
+}
+
+@keyframes floatStars {
+  0% {
+    transform: translate(var(--xStart), var(--yStart));
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate(var(--xMid), var(--yMid));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--xEnd), var(--yEnd));
+    opacity: 0.2;
+  }
+}
+
+/* Glass container */
+.about-container {
+  position: relative;
+  width: 90%;
+  max-width: 1200px;
+  padding: 50px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  z-index: 1; /* On top of stars */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  margin-top: 50px;
+}
+
+/* Intro Section */
+.about-name {
+  font-size: 48px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 12px #8a2be2;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.about-role {
+  font-size: 22px;
+  color: #dda0dd;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.about-description {
+  font-size: 20px;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 0.3px;
+  max-width: 700px;
+  line-height: 1.5;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+font-style: italic;
+
+}
+
+/* Skills Section */
+.skills-section {
+  width: 90%;
+  margin-bottom: 40px;
+  padding-bottom: 4px; /* Extra space from footer */
+}
+
+.skills-title {
+  color: #fff;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 28px;
+  text-shadow: 0 0 10px #8a2be2;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.skill-box {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 15px 25px;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  min-width: 12px;
+  box-shadow: 0 0 8px #8a2be2;
+  transition: transform 0.3s;
+}
+
+.skill-box:hover {
+  transform: scale(1.1);
+}
+
+/* Footer */
+.footer {
+  position: fixed; /* Stay at bottom */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 16px;
+  z-index: 1; /* Above stars, behind container if needed */
+}
